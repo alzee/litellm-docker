@@ -4,7 +4,7 @@ services:
       context: .
       args:
         target: runtime
-    image: docker.litellm.ai/berriai/litellm:main-stable
+    image: docker.litellm.ai/berriai/litellm:${LITELLM_IMAGE_TAG}
     #########################################
     ## Uncomment these lines to start proxy with a config.yaml file ##
     # volumes:
@@ -15,7 +15,7 @@ services:
     ports:
       - "4000:4000" # Map the container port to the host, change the host port if necessary
     environment:
-      DATABASE_URL: "postgresql://llmproxy:dbpassword9090@db:5432/litellm"
+      DATABASE_URL
       # Optional: route read-only queries (find_*, count, group_by, query_raw/_first)
       # to a separate reader endpoint, e.g. an Aurora reader. Leave unset for
       # single-DB deployments. With IAM_TOKEN_DB_AUTH enabled, the reader URL
@@ -36,13 +36,13 @@ services:
       start_period: 40s  # Wait 40 seconds after container start before beginning health checks
 
   db:
-    image: postgres:16
+    image: postgres:${POSTGRES_IMAGE_TAG}
     restart: always
     container_name: litellm_db
     environment:
-      POSTGRES_DB: litellm
-      POSTGRES_USER: llmproxy
-      POSTGRES_PASSWORD: dbpassword9090
+      POSTGRES_DB
+      POSTGRES_USER
+      POSTGRES_PASSWORD
     ports:
       - "5432:5432"
     volumes:
